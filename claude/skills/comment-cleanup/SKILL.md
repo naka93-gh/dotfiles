@@ -1,6 +1,6 @@
 ---
 name: comment-cleanup
-description: リポジトリ全体のコメントを、コメントルールとAIっぽい表現の観点で見直して直す。Whatの削除、経緯の削除、平易な日本語への書き換えまで行う。変更差分だけなら comment-cleanup-diff を使う
+description: リポジトリ全体のコメントを、コメントルールとAIっぽい表現の観点で見直して直す。Whatの削除、経緯の削除、技術用語として定着した語への書き換えまで行う。変更差分だけなら comment-cleanup-diff を使う
 disable-model-invocation: true
 argument-hint: [path]
 allowed-tools: Bash(git *), Read, Edit, Grep, Glob, Agent
