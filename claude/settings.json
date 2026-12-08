@@ -23,7 +23,11 @@
     "rust-analyzer-lsp@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": true
   },
-  "theme": "dark-daltonized",
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/.claude/mods/layout"
+  },
+  "tui": "fullscreen",
+  "theme": "auto",
   "feedbackSurveyState": {
     "lastShownTime": 1753965996993
   }
