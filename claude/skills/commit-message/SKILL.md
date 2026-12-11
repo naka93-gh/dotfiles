@@ -1,53 +1,50 @@
 ---
 name: commit-message
-description: 現在の変更（staged 優先、なければ unstaged）からコミットメッセージ案を提示する。Claude は commit を実行せず、案だけを出す
+description: 現在の変更（staged優先、なければunstaged）からコミットメッセージ案を提示する。Claudeはcommitを実行せず、案だけを出す
 user-invocable: true
 allowed-tools: Bash(git *), Read
 ---
 
 ## 差分の取得
 
-1. !`git status --short`
-2. staged があれば優先:
-   - !`git diff --cached --stat`
-   - !`git diff --cached`
-3. staged が空なら unstaged を対象に:
-   - !`git diff --stat`
-   - !`git diff`
+まず規模だけを見る。
 
-差分がなければ「コミット対象なし」と伝えて終了する。
+- !`git status --short`
+- !`git diff --cached --stat`
+- !`git diff --stat`
+
+stagedがあればstagedだけを、無ければunstagedを対象にする。
+どちらも空なら「コミット対象なし」と伝えて終了する。
+
+規模に応じて読み方を変える。差分全体を無条件に読み込まない。
+
+- 小さければ`git diff --cached`（unstagedなら`git diff`）をまとめて読む
+- 大きければファイル単位で`git diff --cached -- <path>`を読む
 
 ## スタイルの把握
 
 !`git log --oneline -20 2>/dev/null || echo "(コミット履歴なし)"`
 
-履歴があれば、リポジトリのコミットスタイル（プレフィックス、言語、粒度）を読み取り、それに合わせる。
-例: `chore: ...` / `docs: ...` / `feat: ...` のような Conventional Commits 風か、自由形式か、日本語か英語か、など。
-
-読み込まれているルール（プロジェクトの `CLAUDE.md` と `.claude/rules/`）にコミット規約があれば、履歴より優先する。
-どちらも無い場合（初回コミット前など）はコケずに進め、Conventional Commits（`type: 説明`、type は英語・説明は日本語）を既定とする。
+読み込まれているルール（`git.md`、プロジェクトの`CLAUDE.md`と`.claude/rules/`）にコミット規約があれば、それに従う。
+規約が無ければ、履歴からプレフィックス・言語・粒度を読み取って合わせる。
 
 ## メッセージの方針
 
-- 件名は何をしたかを 1 行で（リポジトリのスタイルに従う）
-- 必要なら本文で Why を 1〜3 行
-- 複数の論点が混ざっている場合は「分割した方がよい」と提案する
-- staged が大きく分割可能なら、複数コミットへの分け方も併記する
+- 件名は何をしたかを1行で
+- 複数の論点が混ざっていれば分割を提案し、分け方も併記する
 
 ## 出力フォーマット
 
-1〜3 案を提示する。各案は次の形式:
+1〜3案を提示する。各案は次の形式:
 
 ```
-### 案 N
+### 案N
 
 <件名>
-
-<本文 (必要なら)>
 ```
 
-末尾に「なぜこの粒度・プレフィックスを選んだか」を 1 行添える。
+末尾に「なぜこの粒度・プレフィックスを選んだか」を1行添える。
 
 ## 実行しない
 
-ユーザーが自分でコミットするため、Claude は `git commit` を呼ばない。案を提示するところまでで止める。
+このスキルは案を出すところまで。`git commit`は呼ばない。
