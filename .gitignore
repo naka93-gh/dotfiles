@@ -1,0 +1,11 @@
+# OS
+.DS_Store
+
+# 個人作業メモ（dotfiles 管理対象外）
+_docs/
+
+# Homebrew
+Brewfile.lock.json
+
+claude/skills/synced/
+claude/skills/.trash/
