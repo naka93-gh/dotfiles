@@ -10,11 +10,10 @@ const separators = atom(
   { shape: 'separators-1' },
 )
 
-const BAR_MAX_ROWS = 500
 const SEPARATOR_MAX_COLUMNS = 500
 
 /**
- * 投稿のカード・返答の縦線・コードブロックの枠・段階の区切り線を描画するフックを登録する
+ * 投稿のカード・コードブロックの枠・段階の区切り線を描画するフックを登録する
  *
  * @param on - フックを登録する関数
  */
@@ -34,31 +33,6 @@ export const registerTranscript = (on: On): void => {
       )
     },
   )
-
-  on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
-    const { Box, Text } = $.ui.resolve(e)
-
-    // 端末のBoxには片側だけの枠線が無く、背景色では1マスより細くできないため、左半分を塗る▌を縦に並べる
-    // 返答の行数は折り返しで変わるので、多めに並べて返答の高さではみ出た分を隠す
-    // 返答は前の行との間の空行から始まるため、線の1行目は空ける
-    return (
-      <Box>
-        <Box
-          position="absolute"
-          top={0}
-          left={0}
-          width={1}
-          height="100%"
-          overflow="hidden"
-        >
-          <Text color="cyan">{'\n' + '▌\n'.repeat(BAR_MAX_ROWS)}</Text>
-        </Box>
-        <Box marginLeft={2} flexGrow={1} flexDirection="column">
-          {await next(e)}
-        </Box>
-      </Box>
-    )
-  })
 
   on('ui.render', { component: 'CodeBlock' }, async ($, e, next) => {
     const { Box, Text } = $.ui.resolve(e)
