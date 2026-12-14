@@ -11,6 +11,7 @@ const separators = atom(
 )
 
 const BAR_MAX_ROWS = 500
+const SEPARATOR_MAX_COLUMNS = 500
 
 /**
  * 投稿のカード・返答の縦線・コードブロックの枠・段階の区切り線を描画するフックを登録する
@@ -25,8 +26,9 @@ export const registerTranscript = (on: On): void => {
       const { Box, Text } = $.ui.resolve(e)
 
       // 標準の行は上マージンと❯を含むため、next(e)で包まず本文だけを描画する
+      // 下は返答の先頭の空行で1行空くので、上にも1行空けて揃える
       return (
-        <Box borderStyle="round" paddingX={1}>
+        <Box borderStyle="round" paddingX={1} marginTop={1}>
           <Text>{e.props.text}</Text>
         </Box>
       )
@@ -38,6 +40,7 @@ export const registerTranscript = (on: On): void => {
 
     // 端末のBoxには片側だけの枠線が無く、背景色では1マスより細くできないため、左半分を塗る▌を縦に並べる
     // 返答の行数は折り返しで変わるので、多めに並べて返答の高さではみ出た分を隠す
+    // 返答は前の行との間の空行から始まるため、線の1行目は空ける
     return (
       <Box>
         <Box
@@ -48,7 +51,7 @@ export const registerTranscript = (on: On): void => {
           height="100%"
           overflow="hidden"
         >
-          <Text color="cyan">{'▌\n'.repeat(BAR_MAX_ROWS)}</Text>
+          <Text color="cyan">{'\n' + '▌\n'.repeat(BAR_MAX_ROWS)}</Text>
         </Box>
         <Box marginLeft={2} flexGrow={1} flexDirection="column">
           {await next(e)}
@@ -83,7 +86,13 @@ export const registerTranscript = (on: On): void => {
 
     return (
       <Box marginY={1}>
-        <Text color="cyan">──────────── {label} ────────────</Text>
+        <Text color="cyan">──────────── {label} </Text>
+        {/* 端末の幅は描画時まで分からないため、多めに並べて残りの幅ではみ出た分を切り捨てる */}
+        <Box flexGrow={1} overflow="hidden">
+          <Text color="cyan" wrap="clip">
+            {'─'.repeat(SEPARATOR_MAX_COLUMNS)}
+          </Text>
+        </Box>
       </Box>
     )
   })

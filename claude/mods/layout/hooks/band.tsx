@@ -63,6 +63,7 @@ export const registerBand = (on: On): void => {
         borderStyle="round"
         borderColor="cyan"
         paddingX={1}
+        marginTop={1}
         flexDirection="column"
       >
         {current !== null && (
