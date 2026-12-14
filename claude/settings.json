@@ -8,13 +8,8 @@
       "Bash(npx tauri:*)"
     ],
     "deny": [
-      "Bash(git commit:*)",
       "Bash(git push:*)",
-      "Bash(git merge:*)",
-      "Bash(git rebase:*)",
-      "Bash(git reset:*)",
-      "Bash(git cherry-pick:*)",
-      "Bash(git revert:*)"
+      "Bash(gh pr create:*)"
     ]
   },
   "model": "opus[1m]",

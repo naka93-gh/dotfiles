@@ -188,6 +188,20 @@
   }
   .pill.a { background: var(--accent-soft); color: var(--accent); }
   .pill.b { background: var(--bg-inset); color: var(--text-muted); }
+  .pill.high { background: var(--red-soft); color: var(--red); }
+  .pill.mid { background: var(--amber-soft); color: var(--amber); }
+  .pill.low { background: var(--bg-inset); color: var(--text-muted); }
+
+  /* ---------- Before/After ---------- */
+  .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .ba-col { border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; min-width: 0; }
+  .ba-col.before { border-top: 3px solid var(--red); }
+  .ba-col.after { border-top: 3px solid var(--green); }
+  .ba-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .ba-col.before .ba-label { color: var(--red); }
+  .ba-col.after .ba-label { color: var(--green); }
+  .ba-col p { font-size: 0.88rem; color: var(--text-muted); }
+  .ba-col pre { margin: 0.6rem 0 0; }
 
   /* ---------- 折りたたみ ---------- */
   details {
@@ -219,6 +233,7 @@
       border-bottom: 1px solid var(--border-soft); padding: 1.5rem;
     }
     .cards { grid-template-columns: 1fr; }
+    .before-after { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -349,6 +364,28 @@
         <div class="block-cap"><b>図2.</b> {{分類の意味}}</div>
       </div>
     </div>
+
+    <!-- 変更前後の比較。挙動の説明とコードの要所を左右に並べる -->
+    <div class="full">
+      <div class="full-inner">
+        <div class="before-after">
+          <div class="ba-col before">
+            <div class="ba-label">BEFORE</div>
+            <p>{{変更前の挙動}}</p>
+<pre><code>{{変更前のコードの要所}}</code></pre>
+          </div>
+          <div class="ba-col after">
+            <div class="ba-label">AFTER</div>
+            <p>{{変更後の挙動}}</p>
+<pre><code>{{変更後のコードの要所}}</code></pre>
+          </div>
+        </div>
+        <div class="block-cap"><b>図3.</b> {{何が変わったか}}</div>
+      </div>
+    </div>
+
+    <!-- 重要度のピル: high / mid / low -->
+    <p><span class="pill high">高</span> <span class="pill mid">中</span> <span class="pill low">低</span></p>
 
     <h2 id="s3">{{セクション3}}</h2>
 

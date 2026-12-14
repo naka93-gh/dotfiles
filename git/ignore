@@ -1,0 +1,8 @@
+# Claude Code の端末固有設定
+**/.claude/settings.local.json
+
+# Claude 用のローカル文書（調査ログ / 一時ファイル）
+_claude/
+
+# 人が読むローカル文書（agent-flowのプランとレポート）
+_docs/

@@ -1,6 +1,6 @@
 ---
 name: review-branch
-description: ブランチ全体（baseとの差分）をレビューする。PRを出す前のチェック用。ルール準拠・設計・スコープ逸脱に集中し、網羅的なバグ探しはビルトインcode-reviewに委ねる
+description: ブランチ全体（baseとの差分）をレビューする。PRを出す前のチェックと、agent-flowのレビューで使う。ルール準拠・設計・スコープ逸脱に集中し、網羅的なバグ探しはビルトインcode-reviewに委ねる
 argument-hint: [base-branch]
 allowed-tools: Bash(git *), Read, Grep, Glob
 ---

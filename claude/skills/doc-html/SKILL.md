@@ -48,7 +48,7 @@ HTMLにしても、構造が整理されていなければ「見た目が綺麗�
 | `docs/` | commitしてチームと共有する成果物 | `docs/YYYY-MM-DD_タイトル.html` |
 | `_claude/` | 自分とClaudeだけが読むローカル文書 | `_claude/<category>/YYYY-MM-DD_<slug>/report.html` |
 
-チケット本文・顧客名・システム名など機密を含むものは必ず`_claude/`側へ置く。
+チケット本文・顧客名・システム名など機密を含むものは、commitされない`_claude/`か`_docs/`へ置く。
 
 - `docs/`に出す場合は`docs/assets/`への相対参照を保つため、直下に固定してサブディレクトリへ移さない
 - `_claude/`に出す場合はケースごとのディレクトリ内に置き、同ディレクトリのmd（調査ログ等）へ相対リンクを張る
@@ -96,7 +96,7 @@ curl -sL -o docs/assets/chart.umd.min.js "https://cdn.jsdelivr.net/npm/chart.js@
 
 置いたときは併せて次を行う:
 
-1. `docs/assets/`の場合のみ`.gitignore`に追加する（コミットしない）。`_claude/`は`~/.config/git/ignore`で除外済みのため不要
+1. `docs/assets/`の場合のみ`.gitignore`に追加する（コミットしない）。`_claude/`と`_docs/`は`~/.config/git/ignore`で除外済みのため不要
 2. `assets/README.md`にライブラリ名・バージョン・取得コマンドを記録する。コミットされないファイルなので、これが唯一の復元手段になる
 3. HTML側にフォールバックを入れる。未取得時は図が消えるだけでなく、取得コマンドを画面に表示させる
 

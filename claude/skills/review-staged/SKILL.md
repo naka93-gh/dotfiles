@@ -1,6 +1,6 @@
 ---
 name: review-staged
-description: stagedの変更をレビューする。コミット直前のチェック用。ルール準拠・設計・スコープ逸脱に集中し、網羅的なバグ探しはビルトインcode-reviewに委ねる
+description: stagedの変更をレビューする。コミット直前のチェックと、taskのレビューで使う。ルール準拠・設計・スコープ逸脱に集中し、網羅的なバグ探しはビルトインcode-reviewに委ねる
 allowed-tools: Bash(git *), Read, Grep, Glob
 ---
 
