@@ -44,37 +44,63 @@ const styleOf = (tool: string): ToolStyle => {
 }
 
 /**
- * 編集系のツールの引数から、増えた行数と減った行数を集計する
+ * 編集系のツールの結果から、増えた行数と減った行数を集計する
  *
  * @param tool - ツール名
- * @param input - ツールの引数
+ * @param output - ツールの結果
  * @returns 増えた行数と減った行数
- *   編集系のツールでないときはnull
+ *   編集系のツールでないとき、または結果が出る前はnull
  */
-const lineDelta = (
+export const lineDelta = (
   tool: string,
-  input: unknown,
+  output: unknown,
 ): { added: number; removed: number } | null => {
-  if (typeof input !== 'object' || input === null) {
+  if (
+    (tool !== 'Edit' && tool !== 'Write') ||
+    typeof output !== 'object' ||
+    output === null
+  ) {
     return null
   }
 
-  const args = input as Record<string, unknown>
-  if (tool === 'Edit') {
-    return {
-      added: countLines(args.new_string),
-      removed: countLines(args.old_string),
-    }
-  }
-  if (tool === 'Write') {
-    return { added: countLines(args.content), removed: 0 }
+  const result = output as Record<string, unknown>
+  // 新しく作ったファイルは差分が空になるため、書き込んだ内容の行数を数える
+  if (result.type === 'create') {
+    return { added: countLines(result.content), removed: 0 }
   }
 
-  return null
+  const patch = Array.isArray(result.structuredPatch)
+    ? (result.structuredPatch as { lines?: unknown }[])
+    : []
+  const lines = patch.flatMap(hunk =>
+    Array.isArray(hunk.lines) ? hunk.lines : [],
+  )
+
+  return {
+    added: lines.filter(line => typeof line === 'string' && line.startsWith('+')).length,
+    removed: lines.filter(line => typeof line === 'string' && line.startsWith('-')).length,
+  }
 }
 
 /**
- * ツールの行にアイコン・色・増減の行数・テスト結果のバッジを付与するフックを登録する
+ * 編集系のツールの結果から、編集したファイルの名前を抽出する
+ *
+ * @param output - ツールの結果
+ * @returns ファイル名
+ *   パスが無いとき（NotebookEditなど）はundefined
+ */
+const fileNameOf = (output: unknown): string | undefined => {
+  if (typeof output !== 'object' || output === null) {
+    return undefined
+  }
+
+  const { filePath } = output as Record<string, unknown>
+
+  return typeof filePath === 'string' ? filePath.split('/').pop() : undefined
+}
+
+/**
+ * ツールの行にアイコン・色・増減の行数・テスト結果のバッジを付与し、編集の差分を枠で囲むフックを登録する
  *
  * @param on - フックを登録する関数
  */
@@ -89,28 +115,33 @@ export const registerTools = (on: On): void => {
 
     const { Box, Text } = $.ui.resolve(e)
     const style = styleOf(e.props.tool)
-    const delta = lineDelta(e.props.tool, e.props.input)
+    const delta = lineDelta(e.props.tool, e.props.output)
     const patterns = await read($, testPatterns)
     const result =
       e.props.tool === 'Bash' && !e.props.isRunning && patterns !== null
         ? parseTestResult(e.props.output, patterns)
         : null
 
+    // 標準の行は先頭に1行の空きを持つため、アイコンと増減は1行下げて本文の行に揃える
     return (
       <Box flexDirection="column">
         <Box>
-          <Text color={style.color} dimColor={style.isDim}>
-            {style.icon}{' '}
-          </Text>
+          <Box marginTop={1}>
+            <Text color={style.color} dimColor={style.isDim}>
+              {style.icon}{' '}
+            </Text>
+          </Box>
           <Box flexGrow={1} flexDirection="column">
             {await next(e)}
           </Box>
           {delta !== null && (
-            <Text>
-              {' '}
-              <Text color="success">+{delta.added}</Text>{' '}
-              <Text color="error">−{delta.removed}</Text>
-            </Text>
+            <Box marginTop={1}>
+              <Text>
+                {' '}
+                <Text color="success">+{delta.added}</Text>{' '}
+                <Text color="error">−{delta.removed}</Text>
+              </Text>
+            </Box>
           )}
         </Box>
         {result !== null && (
@@ -131,10 +162,33 @@ export const registerTools = (on: On): void => {
 
     return (
       <Box>
-        <Text dimColor>◦ </Text>
+        <Box marginTop={1}>
+          <Text dimColor>◦ </Text>
+        </Box>
         <Box flexGrow={1} flexDirection="column">
           {await next(e)}
         </Box>
+      </Box>
+    )
+  })
+
+  on('ui.render', { component: 'ToolResult' }, async ($, e, next) => {
+    if (!EDIT_TOOLS.has(e.props.tool) || e.props.isErrored) {
+      return next(e)
+    }
+
+    const { Box, Text } = $.ui.resolve(e)
+    const file = fileNameOf(e.props.output)
+
+    return (
+      <Box
+        flexDirection="column"
+        borderStyle="round"
+        borderDimColor
+        paddingX={1}
+      >
+        {file !== undefined && <Text color="cyan">{file}</Text>}
+        {await next(e)}
       </Box>
     )
   })

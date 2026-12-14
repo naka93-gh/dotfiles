@@ -94,6 +94,9 @@ export const filledCells = (ratio: number, width: number): number =>
  * @param text - 対象の文字列
  * @returns 行数
  *   空文字のときは0
+ *   末尾の改行は行の終わりとして扱い、その後ろを1行と数えない
  */
 export const countLines = (text: unknown): number =>
-  typeof text === 'string' && text !== '' ? text.split('\n').length : 0
+  typeof text === 'string' && text !== ''
+    ? text.replace(/\n$/, '').split('\n').length
+    : 0

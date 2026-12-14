@@ -108,6 +108,10 @@ describe('countLines', () => {
     expect(countLines('a\nb\nc')).toBe(3)
   })
 
+  test('末尾が改行のとき改行の後ろを数えない行数を返却する', () => {
+    expect(countLines('a\nb\n')).toBe(2)
+  })
+
   test('空文字のとき0を返却する', () => {
     expect(countLines('')).toBe(0)
   })
