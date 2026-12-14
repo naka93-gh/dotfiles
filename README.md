@@ -14,21 +14,26 @@ dotfiles管理リポジトリ。
 
 シンボリックリンクの対応:
 
-| リンク元（リポジトリ） | リンク先                                                            |
-| ---------------------- | ------------------------------------------------------------------- |
-| `claude/`              | `~/.claude/` 配下3点（[`claude/README.md`](claude/README.md) 参照） |
-| `rex/init.lua`         | `~/.config/rex/init.lua`                                            |
+| リンク元（リポジトリ） | リンク先                                                         |
+| ---------------------- | ---------------------------------------------------------------- |
+| `claude/`              | `~/.claude/` 配下（[`claude/README.md`](claude/README.md) 参照） |
+| `git/ignore`           | `~/.config/git/ignore`                                           |
+| `rex/init.lua`         | `~/.config/rex/init.lua`                                         |
 
 `vscode/settings.json` はパスが OS 依存のため symlink せず手動配置する。
 
 ## セットアップ
 
 - **Claude Code** … [`claude/README.md`](claude/README.md) を参照
+- **Git** … 下記のsymlinkを張る。`core.excludesfile`を設定していなければ、gitは`~/.config/git/ignore`を読む
 - **VSCode** … `vscode/settings.json` を `~/Library/Application Support/Code/User/settings.json` へ手動でコピーする
 - **Rex** … 下記のsymlinkに加えて`sh rex/defaults.sh`を実行する
 
 ```sh
 DOTFILES="$HOME/Projects/personal/dotfiles"
+
+mkdir -p "$HOME/.config/git"
+ln -sf "$DOTFILES/git/ignore" "$HOME/.config/git/ignore"
 
 mkdir -p "$HOME/.config/rex"
 ln -sf "$DOTFILES/rex/init.lua" "$HOME/.config/rex/init.lua"
