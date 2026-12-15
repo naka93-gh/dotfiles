@@ -43,9 +43,9 @@ git status --porcelain --untracked-files=no
 
 `_docs/architecture/*/README.md`から「コミット」のフルSHAを読む。
 
-- `git merge-base --is-ancestor <SHA> HEAD`が成功するもの（HEADの祖先）に絞る
-- その中で`git log -1 --format=%ct <SHA>`が最も大きいものを前回にする
 - HEADと同じSHAのものは除く
+- `git merge-base --is-ancestor <SHA> HEAD`が成功するもの（HEADの祖先）に絞る
+- 残りの中で`git log -1 --format=%ct <SHA>`が最も大きいものを前回にする
 - 該当が無ければ「前回なし」とする
 
 前回があれば、その4種類のファイルを読んでおく。
