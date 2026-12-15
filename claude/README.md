@@ -83,6 +83,7 @@ mv <project>/.claude/rules/<name>.md "$DOTFILES/claude/rules/<name>.md"
 | `comment-cleanup-diff` | ユーザーのみ     | 差分の中のコメントを、規約とAIっぽい表現の観点で書き直す                                       |
 | `comment-cleanup`      | ユーザーのみ     | リポジトリ全体のコメントを同じ観点で書き直す                                                   |
 | `doc-html`             | ユーザーのみ     | 閲覧用のHTML（レポート型・マトリクス型・設計書型）を作る。`agent-flow`もこのテンプレートを使う |
+| `c4-snapshot`          | ユーザーのみ     | C4モデルの3段階の図と説明を`_docs/architecture/<タグまたはSHA>/`にMarkdownで出す |
 
 「ユーザーのみ」は`disable-model-invocation: true`を書いたスキルで、Claudeからは呼び出されない。
 
