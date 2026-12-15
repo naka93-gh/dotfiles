@@ -109,8 +109,6 @@ _docs/architecture/<タグ名または短いSHA>/
 ### 主なコミット
 
 - `<短いSHA>` <件名>（<どの変更に対応するか>）
-
-前回が無いときは、この節に「前回なし」とだけ書く。
 ````
 
 ## 1_context.md・2_containers.md・3_components/*.md
