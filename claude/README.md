@@ -2,10 +2,9 @@
 
 Claude Code（`~/.claude`）のグローバル設定を管理する。
 
-| パス            | 説明                                                                           |
-| --------------- | ------------------------------------------------------------------------------ |
-| `settings.json` | permissions / model / language / plugins / env / tui / theme                   |
-| `mods/`         | 古い`layout`。以前から起動しているセッションが読んでいるため残している         |
+| パス            | 説明                                                         |
+| --------------- | ------------------------------------------------------------ |
+| `settings.json` | permissions / model / language / plugins / env / tui / theme |
 
 ルール、スキル、プラグインは`claude-mods`リポジトリで管理する。
 端末固有の値や機密は`~/.claude/settings.local.json`（gitignore対象・Claude Codeが別管理）へ置き、ここでは管理しない。

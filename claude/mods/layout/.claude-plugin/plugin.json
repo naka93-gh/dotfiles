@@ -1,6 +1,0 @@
-{
-    "name": "layout",
-    "version": "0.3.0",
-    "description": "会話・ツールの行・入力欄の周り・横のパネルの見た目を変え、/taskと/agent-flowの進み具合とコンテキスト・利用上限を表示する",
-    "types": "./types/index.d.ts"
-}
