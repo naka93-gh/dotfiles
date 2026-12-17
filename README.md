@@ -6,7 +6,7 @@ dotfiles管理リポジトリ。
 
 | ファイル               | 説明                             |
 | ---------------------- | -------------------------------- |
-| `claude/`              | Claude Code 設定・ルール・スキル |
+| `claude/`              | Claude Code 設定                 |
 | `git/ignore`           | git の global excludes           |
 | `vscode/settings.json` | VSCode ユーザー設定              |
 | `rex/init.lua`         | Rexのキー割り当て                |

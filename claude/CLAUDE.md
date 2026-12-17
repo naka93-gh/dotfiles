@@ -1,8 +1,5 @@
-# 共通ルール
+# Claude Code設定
 
-共通ルールは`rules/`が持つ。このファイルには書かない。
+共通ルールとスキルは`claude-mods`リポジトリの`rules/`と`skills/`が持つ。ここには書かない。
 
 `~/.claude/CLAUDE.md`としてsymlinkもしない。1枚にまとめるとプロジェクト単位で外せず、`paths:`によるファイル種別の絞り込みも効かないため、`rules/`へ分割している。
-
-- 全プロジェクトへ効かせるルール → `rules/`（追加の基準は[README.md](README.md)）
-- プロジェクト固有のこと → 各リポジトリの`CLAUDE.md`
