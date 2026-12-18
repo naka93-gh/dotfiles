@@ -1,3 +1,0 @@
-{
-  "testResult": { "passed": "(\\d+) pass\\b", "failed": "(\\d+) fail\\b" }
-}
