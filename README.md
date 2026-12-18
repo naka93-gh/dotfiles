@@ -6,7 +6,6 @@ dotfiles管理リポジトリ。
 
 | ファイル               | 説明                             |
 | ---------------------- | -------------------------------- |
-| `claude/`              | Claude Code 設定                 |
 | `git/ignore`           | git の global excludes           |
 | `vscode/settings.json` | VSCode ユーザー設定              |
 | `rex/init.lua`         | Rexのキー割り当て                |
@@ -16,7 +15,6 @@ dotfiles管理リポジトリ。
 
 | リンク元（リポジトリ） | リンク先                                                         |
 | ---------------------- | ---------------------------------------------------------------- |
-| `claude/`              | `~/.claude/` 配下（[`claude/README.md`](claude/README.md) 参照） |
 | `git/ignore`           | `~/.config/git/ignore`                                           |
 | `rex/init.lua`         | `~/.config/rex/init.lua`                                         |
 
@@ -24,7 +22,6 @@ dotfiles管理リポジトリ。
 
 ## セットアップ
 
-- **Claude Code** … [`claude/README.md`](claude/README.md) を参照
 - **Git** … 下記のsymlinkを張る。`core.excludesfile`を設定していなければ、gitは`~/.config/git/ignore`を読む
 - **VSCode** … `vscode/settings.json` を `~/Library/Application Support/Code/User/settings.json` へ手動でコピーする
 - **Rex** … 下記のsymlinkに加えて`sh rex/defaults.sh`を実行する
