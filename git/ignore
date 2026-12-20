@@ -6,3 +6,8 @@ _claude/
 
 # 人が読むローカル文書（write-docの出力）
 _docs/
+
+# Obsidianの保管庫の設定（リポジトリを保管庫として開いたときにできる）
+.obsidian/
+
+**/.claude/.cc-writes/

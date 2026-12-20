@@ -6,3 +6,6 @@ _docs/
 
 # Homebrew
 Brewfile.lock.json
+
+# Obsidianが開くたびに書き換える画面の配置
+obsidian/workspace*.json

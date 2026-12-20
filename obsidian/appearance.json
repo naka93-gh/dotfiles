@@ -1,0 +1,11 @@
+{
+  "showRibbon": false,
+  "textFontFamily": "Operator Mono,M PLUS 3",
+  "monospaceFontFamily": "Operator Mono",
+  "interfaceFontFamily": "Operator Mono,M PLUS 3",
+  "translucency": true,
+  "enabledCssSnippets": [
+    "file-extension",
+    "list"
+  ]
+}

@@ -1,0 +1,5 @@
+/* Obsidianはファイル一覧で.mdの拡張子を隠すため、CSSで足す */
+.nav-file-title[data-path$=".md"] .nav-file-title-content::after {
+  content: ".md";
+  color: var(--text-faint);
+}

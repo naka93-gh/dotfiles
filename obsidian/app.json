@@ -1,0 +1,12 @@
+{
+  "readableLineLength": false,
+  "userIgnoreFilters": [
+    "node_modules/",
+    "build/",
+    "dist/",
+    "target/",
+    "DerivedData/"
+  ],
+  "defaultViewMode": "source",
+  "showIndentGuide": true
+}
